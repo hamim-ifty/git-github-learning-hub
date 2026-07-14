@@ -16,6 +16,7 @@ const Quiz = {
 
     const questions = AppData.quizQuestions;
     const q = questions[this.currentQuestion];
+    const type = q.type || 'mcq';
 
     let html = `
       <div class="git-flow-container">
@@ -27,17 +28,43 @@ const Quiz = {
           <div style="width:${((this.currentQuestion) / questions.length) * 100}%;height:100%;background:var(--color-primary);transition:width 0.3s;"></div>
         </div>
         <h3>${q.question}</h3>
-        <div class="quiz-options">
+        <div class="quiz-options" id="quizOptions">
     `;
 
-    q.options.forEach((option, index) => {
-      html += `
-        <label class="quiz-option" data-index="${index}">
-          <input type="radio" name="quizAnswer" value="${index}">
-          <span>${option}</span>
-        </label>
-      `;
-    });
+    if (type === 'mcq' || type === 'command') {
+      q.options.forEach((option, index) => {
+        html += `
+          <label class="quiz-option" data-index="${index}">
+            <input type="radio" name="quizAnswer" value="${index}">
+            <span>${option}</span>
+          </label>
+        `;
+      });
+    } else if (type === 'truefalse') {
+      [true, false].forEach((value, index) => {
+        html += `
+          <label class="quiz-option" data-index="${index}">
+            <input type="radio" name="quizAnswer" value="${value}">
+            <span>${value ? 'True' : 'False'}</span>
+          </label>
+        `;
+      });
+    } else if (type === 'match') {
+      html += `<div class="match-question" style="display:flex;flex-direction:column;gap:0.75rem;margin-top:1rem;">`;
+      q.pairs.forEach((pair, index) => {
+        const shuffled = this.shuffle([...q.pairs.map((p) => p.description)]);
+        html += `
+          <div class="match-row" style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap;">
+            <code style="min-width:180px;background:var(--bg-code);color:#e2e8f0;padding:0.35rem 0.6rem;border-radius:var(--radius-sm);">${pair.command}</code>
+            <select class="match-select" data-index="${index}" style="flex:1;min-width:180px;padding:0.5rem;border-radius:var(--radius-md);border:1px solid var(--border-color);background:var(--bg-input);color:var(--text-primary);">
+              <option value="">Select description...</option>
+              ${shuffled.map((desc) => `<option value="${desc}">${desc}</option>`).join('')}
+            </select>
+          </div>
+        `;
+      });
+      html += `</div>`;
+    }
 
     html += `
         </div>
@@ -47,51 +74,90 @@ const Quiz = {
     `;
 
     container.innerHTML = html;
-    this.attachEvents();
+    this.attachEvents(type);
   },
 
-  attachEvents() {
-    const options = document.querySelectorAll('.quiz-option');
+  attachEvents(type) {
     const submitBtn = document.getElementById('submitAnswerBtn');
 
-    options.forEach((option) => {
-      option.addEventListener('click', () => {
-        options.forEach((o) => o.classList.remove('selected'));
-        option.classList.add('selected');
-        const input = option.querySelector('input');
-        input.checked = true;
-        submitBtn.disabled = false;
+    if (type === 'match') {
+      const selects = document.querySelectorAll('.match-select');
+      const checkComplete = () => {
+        const allSelected = Array.from(selects).every((s) => s.value !== '');
+        submitBtn.disabled = !allSelected;
+      };
+      selects.forEach((select) => select.addEventListener('change', checkComplete));
+      checkComplete();
+    } else {
+      const options = document.querySelectorAll('.quiz-option');
+      options.forEach((option) => {
+        option.addEventListener('click', () => {
+          options.forEach((o) => o.classList.remove('selected'));
+          option.classList.add('selected');
+          const input = option.querySelector('input');
+          input.checked = true;
+          submitBtn.disabled = false;
+        });
       });
-    });
+    }
 
     submitBtn.addEventListener('click', () => this.submitAnswer());
   },
 
   submitAnswer() {
-    const selected = document.querySelector('input[name="quizAnswer"]:checked');
-    if (!selected) return;
-
-    const answer = parseInt(selected.value);
     const questions = AppData.quizQuestions;
     const q = questions[this.currentQuestion];
-    const correct = answer === q.answer;
+    const type = q.type || 'mcq';
+    let correct = false;
 
-    const options = document.querySelectorAll('.quiz-option');
-    options.forEach((opt, idx) => {
-      opt.style.pointerEvents = 'none';
-      if (idx === q.answer) opt.classList.add('correct');
-      if (idx === answer && !correct) opt.classList.add('wrong');
-    });
+    const feedback = document.getElementById('quizFeedback');
+    const submitBtn = document.getElementById('submitAnswerBtn');
+
+    if (type === 'mcq' || type === 'command') {
+      const selected = document.querySelector('input[name="quizAnswer"]:checked');
+      if (!selected) return;
+      const answer = parseInt(selected.value);
+      correct = answer === q.answer;
+      const options = document.querySelectorAll('.quiz-option');
+      options.forEach((opt, idx) => {
+        opt.style.pointerEvents = 'none';
+        if (idx === q.answer) opt.classList.add('correct');
+        if (idx === answer && !correct) opt.classList.add('wrong');
+      });
+    } else if (type === 'truefalse') {
+      const selected = document.querySelector('input[name="quizAnswer"]:checked');
+      if (!selected) return;
+      const answer = selected.value === 'true';
+      correct = answer === q.answer;
+      const options = document.querySelectorAll('.quiz-option');
+      const answerIndex = q.answer ? 0 : 1;
+      const selectedIndex = answer ? 0 : 1;
+      options.forEach((opt, idx) => {
+        opt.style.pointerEvents = 'none';
+        if (idx === answerIndex) opt.classList.add('correct');
+        if (idx === selectedIndex && !correct) opt.classList.add('wrong');
+      });
+    } else if (type === 'match') {
+      const selects = document.querySelectorAll('.match-select');
+      let allCorrect = true;
+      selects.forEach((select) => {
+        const index = parseInt(select.dataset.index);
+        const expected = q.pairs[index].description;
+        const isPairCorrect = select.value === expected;
+        select.style.borderColor = isPairCorrect ? 'var(--color-success)' : 'var(--color-danger)';
+        select.disabled = true;
+        if (!isPairCorrect) allCorrect = false;
+      });
+      correct = allCorrect;
+    }
 
     if (correct) this.score++;
     this.answers.push({ questionId: q.id, correct });
 
-    const feedback = document.getElementById('quizFeedback');
     feedback.innerHTML = correct
       ? '<p style="color:var(--color-success);"><i class="ph ph-check-circle"></i> Correct!</p>'
-      : '<p style="color:var(--color-danger);"><i class="ph ph-x-circle"></i> Wrong. The correct answer was: ' + q.options[q.answer] + '</p>';
+      : '<p style="color:var(--color-danger);"><i class="ph ph-x-circle"></i> Not quite. Review the lesson to learn more.</p>';
 
-    const submitBtn = document.getElementById('submitAnswerBtn');
     submitBtn.textContent = this.currentQuestion < questions.length - 1 ? 'Next Question' : 'Finish Quiz';
     submitBtn.disabled = false;
     submitBtn.onclick = () => this.nextQuestion();
@@ -131,5 +197,13 @@ const Quiz = {
 
     document.getElementById('retakeQuizBtn').addEventListener('click', () => this.init());
     App.updateStats();
+  },
+
+  shuffle(array) {
+    for (let i = array.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [array[i], array[j]] = [array[j], array[i]];
+    }
+    return array;
   }
 };

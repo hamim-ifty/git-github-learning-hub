@@ -61,6 +61,16 @@ const Settings = {
           <button class="btn btn-outline btn-sm" id="clearStorageBtn">Clear Cache</button>
         </div>
       </div>
+
+      <div class="settings-group">
+        <h4><i class="ph ph-info"></i> About</h4>
+        <div class="setting-item">
+          <div>
+            <div class="setting-label">Version</div>
+            <div class="setting-desc">Git & GitHub Learning Portal v1.0.5</div>
+          </div>
+        </div>
+      </div>
     `;
 
     this.attachEvents();

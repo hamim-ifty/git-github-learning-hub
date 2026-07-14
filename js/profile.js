@@ -16,6 +16,11 @@ const Profile = {
       return lesson ? lesson.title : id;
     });
 
+    const continueTarget = Progress.getContinueTarget();
+    const certificateUnlocked = Progress.isCertificateUnlocked();
+    const hasCertificate = Progress.hasCertificate();
+    const certificateDate = state.certificateDate ? new Date(state.certificateDate).toLocaleDateString() : null;
+
     container.innerHTML = `
       <div class="profile-card" style="background:var(--bg-card);border:1px solid var(--border-color);border-radius:var(--radius-lg);padding:2rem;text-align:center;margin-bottom:1.5rem;">
         <div style="width:80px;height:80px;background:linear-gradient(135deg,var(--color-primary),var(--color-secondary));border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;color:white;font-size:2rem;">
@@ -23,6 +28,28 @@ const Profile = {
         </div>
         <h2>${state.userName || 'Student'}</h2>
         <p style="color:var(--text-secondary);">${state.userName ? 'Welcome back!' : 'Set your name in Account'}</p>
+        ${continueTarget ? `
+          <div style="margin-top:1.25rem;">
+            <button class="btn btn-primary" id="continueLearningBtn">
+              <i class="ph ph-play-circle"></i> Continue: ${continueTarget.title}
+            </button>
+          </div>
+        ` : '<div style="margin-top:1.25rem;color:var(--color-success);font-weight:600;"><i class="ph ph-check-circle"></i> All lessons complete!</div>'}
+      </div>
+
+      <div class="git-flow-container" style="text-align:center;">
+        <h3><i class="ph ph-certificate"></i> Certificate</h3>
+        ${hasCertificate ? `
+          <p style="color:var(--color-success);font-weight:600;margin:0.75rem 0;"><i class="ph ph-check-circle"></i> Certificate earned on ${certificateDate}</p>
+          <button class="btn btn-primary" id="viewCertificateBtn"><i class="ph ph-eye"></i> View Certificate</button>
+        ` : certificateUnlocked ? `
+          <p style="color:var(--text-secondary);margin:0.75rem 0;">You have reached 50% progress. Create your certificate now!</p>
+          <button class="btn btn-primary" id="createCertificateBtn"><i class="ph ph-certificate"></i> Create Certificate</button>
+          ${!state.userName ? '<p style="color:var(--color-danger);font-size:0.85rem;margin-top:0.5rem;">Set your name in Account before creating a certificate.</p>' : ''}
+        ` : `
+          <p style="color:var(--text-secondary);margin:0.75rem 0;">Reach 50% overall progress to unlock your certificate.</p>
+          <button class="btn btn-outline" disabled><i class="ph ph-lock-key"></i> Locked</button>
+        `}
       </div>
 
       <div class="stats-grid">
@@ -81,6 +108,97 @@ const Profile = {
       if (confirm('Are you sure? This will delete all progress.')) {
         Progress.resetAll();
       }
+    });
+
+    const continueBtn = document.getElementById('continueLearningBtn');
+    if (continueBtn) {
+      continueBtn.addEventListener('click', () => {
+        const target = Progress.getContinueTarget();
+        if (!target) return;
+        if (target.type === 'basic' || target.type === 'workflow') {
+          window.location.hash = target.type;
+          setTimeout(() => Lessons.open(target.lessonId), 100);
+        } else if (target.type === 'simulation') {
+          window.location.hash = 'simulation';
+        } else if (target.type === 'quiz') {
+          window.location.hash = 'quiz';
+        }
+      });
+    }
+
+    const createCertificateBtn = document.getElementById('createCertificateBtn');
+    if (createCertificateBtn) {
+      createCertificateBtn.addEventListener('click', () => {
+        const state = Progress.load();
+        if (!state.userName) {
+          alert('Please set your name in Account before creating a certificate.');
+          return;
+        }
+        if (Progress.createCertificate()) {
+          this.render();
+          this.showCertificateModal();
+        }
+      });
+    }
+
+    const viewCertificateBtn = document.getElementById('viewCertificateBtn');
+    if (viewCertificateBtn) {
+      viewCertificateBtn.addEventListener('click', () => this.showCertificateModal());
+    }
+  },
+
+  showCertificateModal() {
+    const state = Progress.load();
+    if (!state.certificateCreated) return;
+
+    const stats = Progress.getStats();
+    const existing = document.getElementById('certificateModal');
+    if (existing) existing.remove();
+
+    const modal = document.createElement('div');
+    modal.className = 'modal active';
+    modal.id = 'certificateModal';
+    modal.innerHTML = `
+      <div class="modal-backdrop"></div>
+      <div class="modal-content" style="max-width:640px;">
+        <div class="modal-header">
+          <h3>Certificate of Completion</h3>
+          <button class="modal-close" id="closeCertificateModal">&times;</button>
+        </div>
+        <div class="modal-body" style="text-align:center;">
+          <div class="certificate" style="border:3px solid var(--color-primary);border-radius:var(--radius-lg);padding:2.5rem;background:linear-gradient(135deg,var(--bg-card),var(--bg-hover));">
+            <i class="ph ph-certificate" style="font-size:3.5rem;color:var(--color-warning);"></i>
+            <h2 style="margin:1rem 0 0.25rem;">Certificate of Achievement</h2>
+            <p style="color:var(--text-secondary);">This certifies that</p>
+            <h1 style="font-size:2rem;margin:1rem 0;color:var(--color-primary);">${state.userName}</h1>
+            <p style="color:var(--text-secondary);">has successfully completed</p>
+            <h3>Git & GitHub Interactive Learning Portal</h3>
+            <p style="margin:1rem 0;color:var(--text-secondary);">with <strong>${stats.progressPercent}%</strong> overall progress</p>
+            <p style="color:var(--text-muted);font-size:0.9rem;">Awarded on ${new Date(state.certificateDate).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' })}</p>
+          </div>
+          <button class="btn btn-outline" id="downloadCertificateBtn" style="margin-top:1.5rem;"><i class="ph ph-download-simple"></i> Download as JSON</button>
+        </div>
+      </div>
+    `;
+
+    document.body.appendChild(modal);
+
+    modal.querySelector('.modal-backdrop').addEventListener('click', () => modal.remove());
+    document.getElementById('closeCertificateModal').addEventListener('click', () => modal.remove());
+    document.getElementById('downloadCertificateBtn').addEventListener('click', () => {
+      const certData = {
+        name: state.userName,
+        course: 'Git & GitHub Interactive Learning Portal',
+        progress: stats.progressPercent,
+        date: state.certificateDate
+      };
+      const blob = new Blob([JSON.stringify(certData, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `certificate-${state.userName.replace(/\s+/g, '-').toLowerCase()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
     });
   },
 

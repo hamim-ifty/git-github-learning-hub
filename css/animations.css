@@ -241,6 +241,15 @@
   background-color: var(--bg-hover);
 }
 
+.quiz-option.selected {
+  border-color: var(--color-primary);
+  background-color: var(--color-primary-light);
+}
+
+[data-theme="dark"] .quiz-option.selected {
+  background-color: rgba(37, 99, 235, 0.2);
+}
+
 .quiz-option.correct {
   border-color: var(--color-success);
   background-color: rgba(22, 163, 74, 0.1);
@@ -287,6 +296,73 @@
 .achievement-card p {
   color: var(--text-secondary);
   font-size: 0.85rem;
+}
+
+.flashcard-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 1.5rem;
+}
+
+.flashcard {
+  width: 100%;
+  max-width: 420px;
+  height: 220px;
+  perspective: 1000px;
+  cursor: pointer;
+}
+
+.flashcard-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.5s;
+  transform-style: preserve-3d;
+}
+
+.flashcard.flipped .flashcard-inner {
+  transform: rotateY(180deg);
+}
+
+.flashcard-front,
+.flashcard-back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: var(--radius-lg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
+}
+
+.flashcard-front {
+  background: linear-gradient(135deg, var(--color-primary-light), var(--bg-card));
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .flashcard-front {
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.25), var(--bg-card));
+}
+
+.flashcard-back {
+  background-color: var(--bg-card);
+  transform: rotateY(180deg);
+}
+
+.flashcard-content {
+  font-size: 1.25rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.flashcard-hint {
+  margin-top: 1rem;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
 }
 
 .settings-group {

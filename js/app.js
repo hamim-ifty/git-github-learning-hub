@@ -47,6 +47,18 @@ const App = {
     if (accountBtn) {
       accountBtn.addEventListener('click', () => {
         nameInput.value = Progress.getUserName();
+        const canChange = Progress.canChangeName();
+        const lockedMessage = document.getElementById('nameLockedMessage');
+        nameInput.disabled = !canChange;
+        nameInput.title = canChange ? '' : 'Name cannot be changed after creating a certificate.';
+        if (lockedMessage) lockedMessage.style.display = canChange ? 'none' : 'block';
+        if (!canChange) {
+          nameInput.style.backgroundColor = 'var(--bg-hover)';
+          nameInput.style.cursor = 'not-allowed';
+        } else {
+          nameInput.style.backgroundColor = '';
+          nameInput.style.cursor = '';
+        }
         modal.classList.add('active');
       });
     }
@@ -56,6 +68,11 @@ const App = {
     if (backdrop) backdrop.addEventListener('click', closeModal);
 
     nameInput.addEventListener('input', (e) => {
+      if (!Progress.canChangeName()) {
+        e.preventDefault();
+        nameInput.value = Progress.getUserName();
+        return;
+      }
       Progress.setUserName(e.target.value.trim());
       this.updateStats();
     });

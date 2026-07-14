@@ -321,6 +321,58 @@ const Lessons = {
           document.getElementById('issueTitle').value = '';
         });
       }
+
+      // Delete branch
+      document.querySelectorAll('.delete-branch-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const branch = btn.dataset.branch;
+          const item = btn.closest('.branch-item');
+          item.style.opacity = '0';
+          setTimeout(() => item.remove(), 200);
+          document.getElementById('deleteBranchOutput').innerHTML = `<span style="color:var(--color-success);"><i class="ph ph-check"></i> Deleted branch <code>${branch}</code></span>`;
+        });
+      });
+
+      // Create milestone
+      const createMilestoneBtn = document.getElementById('createMilestoneBtn');
+      if (createMilestoneBtn) {
+        createMilestoneBtn.addEventListener('click', () => {
+          const title = document.getElementById('milestoneTitle').value || 'Untitled Milestone';
+          const date = document.getElementById('milestoneDate').value;
+          const output = document.getElementById('milestoneOutput');
+          output.innerHTML = `
+            <div style="padding:1rem;background:var(--bg-hover);border-radius:var(--radius-md);">
+              <div style="font-weight:600;"><i class="ph ph-flag"></i> ${title}</div>
+              ${date ? `<div style="color:var(--text-secondary);font-size:0.9rem;">Due: ${date}</div>` : ''}
+              <div style="margin-top:0.75rem;background:var(--bg-body);border-radius:999px;height:8px;overflow:hidden;">
+                <div style="width:0%;height:100%;background:var(--color-primary);transition:width 0.5s;"></div>
+              </div>
+            </div>
+          `;
+          setTimeout(() => {
+            output.querySelector('[style*="width:0%"]').style.width = '35%';
+          }, 50);
+        });
+      }
+
+      // Kanban drag and drop
+      this.setupKanban();
+
+      // Create release
+      const createReleaseBtn = document.getElementById('createReleaseBtn');
+      if (createReleaseBtn) {
+        createReleaseBtn.addEventListener('click', () => {
+          const tag = document.getElementById('releaseTag').value || 'v1.0.0';
+          const title = document.getElementById('releaseTitle').value || 'New Release';
+          document.getElementById('releaseOutput').innerHTML = `
+            <div style="padding:1rem;background:var(--bg-hover);border-radius:var(--radius-md);">
+              <div style="font-weight:600;color:var(--color-success);"><i class="ph ph-tag"></i> ${tag}</div>
+              <div style="font-weight:600;">${title}</div>
+              <div style="color:var(--text-secondary);font-size:0.9rem;margin-top:0.25rem;">Published just now</div>
+            </div>
+          `;
+        });
+      }
     }, 0);
   },
 
@@ -370,6 +422,34 @@ const Lessons = {
     });
     keepBoth.addEventListener('click', () => {
       result.innerHTML = '<span style="color:var(--color-success);"><i class="ph ph-check"></i> Kept both versions.</span>';
+    });
+  },
+
+  setupKanban() {
+    const board = document.getElementById('kanbanBoard');
+    if (!board) return;
+
+    let draggedCard = null;
+
+    board.querySelectorAll('.kanban-card').forEach((card) => {
+      card.addEventListener('dragstart', () => {
+        draggedCard = card;
+        card.style.opacity = '0.5';
+      });
+      card.addEventListener('dragend', () => {
+        draggedCard = null;
+        card.style.opacity = '1';
+      });
+    });
+
+    board.querySelectorAll('.kanban-cards').forEach((column) => {
+      column.addEventListener('dragover', (e) => e.preventDefault());
+      column.addEventListener('drop', (e) => {
+        e.preventDefault();
+        if (draggedCard) {
+          column.appendChild(draggedCard);
+        }
+      });
     });
   }
 };

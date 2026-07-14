@@ -416,6 +416,125 @@ dist/</textarea>
           <div id="issueList" style="margin-top:1rem;"></div>
         </div>
       `
+    },
+    {
+      id: 'w10',
+      title: 'Delete a Branch',
+      duration: '4 min',
+      level: 'Intermediate',
+      content: `
+        <h3>Delete a Branch</h3>
+        <p>After merging a feature branch, clean it up with <code>git branch -d</code>.</p>
+        <div class="code-block"><code>git branch -d feature-login</code></div>
+        <p>Use <code>-D</code> to force delete a branch that has not been merged.</p>
+        <div class="code-block"><code>git branch -D feature-login</code></div>
+      `,
+      interactive: `
+        <div class="git-flow-container">
+          <h4>Local Branches</h4>
+          <div id="branchList" style="display:flex;flex-direction:column;gap:0.5rem;margin:1rem 0;">
+            <div class="branch-item" data-branch="main" style="display:flex;justify-content:space-between;align-items:center;padding:0.5rem 0.75rem;background:var(--bg-hover);border-radius:var(--radius-md);">
+              <span><i class="ph ph-git-branch"></i> main</span>
+              <span class="lesson-tag" style="background:var(--color-success);color:white;">Active</span>
+            </div>
+            <div class="branch-item" data-branch="feature-login" style="display:flex;justify-content:space-between;align-items:center;padding:0.5rem 0.75rem;background:var(--bg-hover);border-radius:var(--radius-md);">
+              <span><i class="ph ph-git-branch"></i> feature-login</span>
+              <button class="btn btn-sm btn-danger delete-branch-btn" data-branch="feature-login">Delete</button>
+            </div>
+            <div class="branch-item" data-branch="old-experiment" style="display:flex;justify-content:space-between;align-items:center;padding:0.5rem 0.75rem;background:var(--bg-hover);border-radius:var(--radius-md);">
+              <span><i class="ph ph-git-branch"></i> old-experiment</span>
+              <button class="btn btn-sm btn-danger delete-branch-btn" data-branch="old-experiment">Delete</button>
+            </div>
+          </div>
+          <div id="deleteBranchOutput" style="color:var(--text-secondary);"></div>
+        </div>
+      `
+    },
+    {
+      id: 'w11',
+      title: 'Milestones',
+      duration: '5 min',
+      level: 'Intermediate',
+      content: `
+        <h3>Milestones</h3>
+        <p>Milestones group issues by a deadline or goal. They help teams track progress toward a release.</p>
+        <div class="code-block"><code>On GitHub: Issues → Milestones → New milestone</code></div>
+      `,
+      interactive: `
+        <div class="git-flow-container">
+          <div class="form-group">
+            <label>Milestone Title</label>
+            <input type="text" id="milestoneTitle" placeholder="v1.0 Release" style="width:100%;">
+          </div>
+          <div class="form-group">
+            <label>Due Date</label>
+            <input type="date" id="milestoneDate" style="width:100%;">
+          </div>
+          <button class="btn btn-primary" id="createMilestoneBtn">Create Milestone</button>
+          <div id="milestoneOutput" style="margin-top:1rem;"></div>
+        </div>
+      `
+    },
+    {
+      id: 'w12',
+      title: 'GitHub Projects (Kanban)',
+      duration: '7 min',
+      level: 'Intermediate',
+      content: `
+        <h3>GitHub Projects</h3>
+        <p>A Kanban board helps teams visualize work. Move cards between columns as tasks progress.</p>
+        <p>Columns usually include: <strong>To Do</strong>, <strong>In Progress</strong>, and <strong>Done</strong>.</p>
+      `,
+      interactive: `
+        <div class="git-flow-container">
+          <div class="kanban-board" id="kanbanBoard" style="display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;min-height:200px;">
+            <div class="kanban-column" data-column="todo" style="background:var(--bg-hover);border-radius:var(--radius-md);padding:0.75rem;">
+              <h5 style="margin-bottom:0.75rem;">To Do</h5>
+              <div class="kanban-cards" style="display:flex;flex-direction:column;gap:0.5rem;min-height:100px;">
+                <div class="kanban-card" draggable="true" data-card="Setup repo" style="padding:0.5rem;background:var(--bg-card);border:1px solid var(--border-color);border-radius:var(--radius-sm);cursor:grab;">Setup repo</div>
+                <div class="kanban-card" draggable="true" data-card="Add README" style="padding:0.5rem;background:var(--bg-card);border:1px solid var(--border-color);border-radius:var(--radius-sm);cursor:grab;">Add README</div>
+              </div>
+            </div>
+            <div class="kanban-column" data-column="inprogress" style="background:var(--bg-hover);border-radius:var(--radius-md);padding:0.75rem;">
+              <h5 style="margin-bottom:0.75rem;">In Progress</h5>
+              <div class="kanban-cards" style="display:flex;flex-direction:column;gap:0.5rem;min-height:100px;">
+                <div class="kanban-card" draggable="true" data-card="Design UI" style="padding:0.5rem;background:var(--bg-card);border:1px solid var(--border-color);border-radius:var(--radius-sm);cursor:grab;">Design UI</div>
+              </div>
+            </div>
+            <div class="kanban-column" data-column="done" style="background:var(--bg-hover);border-radius:var(--radius-md);padding:0.75rem;">
+              <h5 style="margin-bottom:0.75rem;">Done</h5>
+              <div class="kanban-cards" style="display:flex;flex-direction:column;gap:0.5rem;min-height:100px;"></div>
+            </div>
+          </div>
+          <p style="margin-top:1rem;color:var(--text-secondary);font-size:0.9rem;">Drag cards between columns to update status.</p>
+        </div>
+      `
+    },
+    {
+      id: 'w13',
+      title: 'Releases & Version Tags',
+      duration: '5 min',
+      level: 'Intermediate',
+      content: `
+        <h3>Releases</h3>
+        <p>Releases package versions of your project. Use semantic versioning like <code>v1.0.0</code>.</p>
+        <div class="code-block"><code>git tag -a v1.0.0 -m "First stable release"</code></div>
+        <p>Push tags to GitHub with <code>git push origin --tags</code>.</p>
+      `,
+      interactive: `
+        <div class="git-flow-container">
+          <div class="form-group">
+            <label>Version Tag</label>
+            <input type="text" id="releaseTag" value="v1.0.0" style="width:100%;font-family:monospace;">
+          </div>
+          <div class="form-group">
+            <label>Release Title</label>
+            <input type="text" id="releaseTitle" placeholder="First stable release" style="width:100%;">
+          </div>
+          <button class="btn btn-primary" id="createReleaseBtn">Create Release</button>
+          <div id="releaseOutput" style="margin-top:1rem;"></div>
+        </div>
+      `
     }
   ],
 
@@ -547,6 +666,36 @@ dist/</textarea>
       question: 'Which command copies one specific commit?',
       options: ['git merge', 'git revert', 'git cherry-pick', 'git reset'],
       answer: 2
+    },
+    {
+      id: 'q9',
+      type: 'truefalse',
+      question: 'git pull downloads changes and merges them automatically.',
+      answer: true
+    },
+    {
+      id: 'q10',
+      type: 'truefalse',
+      question: 'git branch -D force-deletes a branch even if it is not merged.',
+      answer: true
+    },
+    {
+      id: 'q11',
+      type: 'match',
+      question: 'Match each command to what it does.',
+      pairs: [
+        { command: 'git init', description: 'Create a new repository' },
+        { command: 'git add .', description: 'Stage all changes' },
+        { command: 'git commit -m "msg"', description: 'Save a snapshot' },
+        { command: 'git push', description: 'Upload commits to remote' }
+      ]
+    },
+    {
+      id: 'q12',
+      type: 'command',
+      question: 'You want to temporarily save uncommitted changes. Which command do you use?',
+      options: ['git stash', 'git reset', 'git revert', 'git clean'],
+      answer: 0
     }
   ],
 
@@ -619,6 +768,56 @@ dist/</textarea>
       title: 'README.md Template',
       type: 'markdown',
       code: '# Project Title\n\n## Description\n\n## Installation\n\n## Usage\n\n## Contributors'
+    }
+  ],
+
+  flashcards: [
+    { front: 'git init', back: 'Initialize a new Git repository.' },
+    { front: 'git clone URL', back: 'Download a copy of a remote repository.' },
+    { front: 'git add .', back: 'Stage all changed files.' },
+    { front: 'git commit -m "msg"', back: 'Save a snapshot of staged changes.' },
+    { front: 'git push', back: 'Upload local commits to a remote repository.' },
+    { front: 'git pull', back: 'Download and merge remote changes.' },
+    { front: 'git branch', back: 'List branches in the repository.' },
+    { front: 'git checkout -b name', back: 'Create and switch to a new branch.' },
+    { front: 'git merge', back: 'Combine one branch into another.' },
+    { front: 'git stash', back: 'Temporarily save uncommitted changes.' },
+    { front: 'git cherry-pick', back: 'Copy a specific commit to the current branch.' },
+    { front: '.gitignore', back: 'A file that tells Git which files to ignore.' }
+  ],
+
+  miniChallenges: [
+    {
+      id: 'c1',
+      title: 'Fix the Repository',
+      description: 'You accidentally committed a large file. Which command undoes the last commit while keeping changes?',
+      options: ['git reset --hard HEAD~1', 'git reset --soft HEAD~1', 'git revert HEAD'],
+      answer: 1,
+      explanation: '--soft keeps your changes in the working directory so you can fix the commit.'
+    },
+    {
+      id: 'c2',
+      title: 'Resolve the Conflict',
+      description: 'A merge conflict marker shows incoming changes you want to keep. Which resolution should you choose?',
+      options: ['Keep mine', 'Keep theirs', 'Keep both'],
+      answer: 1,
+      explanation: '"Theirs" refers to the incoming branch changes.'
+    },
+    {
+      id: 'c3',
+      title: 'Push a Branch',
+      description: 'You created a local feature branch. Which command uploads it to GitHub?',
+      options: ['git push', 'git push origin feature-name', 'git push origin main'],
+      answer: 1,
+      explanation: 'You must specify the remote and branch name to push a new branch.'
+    },
+    {
+      id: 'c4',
+      title: 'Recover Deleted Commit',
+      description: 'After a soft reset, how do you restore your stashed changes?',
+      options: ['git stash pop', 'git stash drop', 'git reset --hard'],
+      answer: 0,
+      explanation: 'git stash pop restores stashed changes into the working directory.'
     }
   ]
 };

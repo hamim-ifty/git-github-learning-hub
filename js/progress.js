@@ -13,7 +13,9 @@ const Progress = {
       sound: false
     },
     userName: '',
-    practiceCode: {}
+    practiceCode: {},
+    certificateCreated: false,
+    certificateDate: null
   },
 
   load() {
@@ -138,5 +140,61 @@ const Progress = {
         newlyUnlocked.forEach((id) => window.showAchievement(id));
       }
     }
+  },
+
+  getContinueTarget() {
+    const state = this.load();
+
+    // First unfinished basic lesson
+    for (const lesson of AppData.basicLessons) {
+      if (!state.completedLessons.includes(lesson.id)) {
+        return { type: 'basic', lessonId: lesson.id, title: lesson.title };
+      }
+    }
+
+    // First unfinished workflow lesson
+    for (const lesson of AppData.workflowLessons) {
+      if (!state.completedLessons.includes(lesson.id)) {
+        return { type: 'workflow', lessonId: lesson.id, title: lesson.title };
+      }
+    }
+
+    // First unfinished simulation step
+    for (const step of AppData.simulationSteps) {
+      if (!state.simulationSteps[step.id]) {
+        return { type: 'simulation', title: step.title };
+      }
+    }
+
+    // If everything is done, suggest quiz
+    if (state.quizBestScore < 100) {
+      return { type: 'quiz', title: 'Retake Quiz' };
+    }
+
+    return null;
+  },
+
+  isCertificateUnlocked() {
+    const stats = this.getStats();
+    return stats.progressPercent >= 50;
+  },
+
+  hasCertificate() {
+    return this.load().certificateCreated;
+  },
+
+  createCertificate() {
+    const state = this.load();
+    if (!state.certificateCreated && this.isCertificateUnlocked()) {
+      state.certificateCreated = true;
+      state.certificateDate = new Date().toISOString();
+      this.save(state);
+      return true;
+    }
+    return false;
+  },
+
+  canChangeName() {
+    return !this.load().certificateCreated;
   }
 };
