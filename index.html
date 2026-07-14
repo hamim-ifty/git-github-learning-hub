@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Git & GitHub Learning Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+  <div id="app">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <span class="logo-icon">&lt;/&gt;</span>
+          <span class="logo-text">GitLearn</span>
+        </div>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu"><i class="ph ph-list"></i></button>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="#home" class="nav-link active" data-page="home">
+          <span class="nav-icon"><i class="ph ph-house"></i></span>
+          <span class="nav-text">Home</span>
+        </a>
+        <a href="#basic" class="nav-link" data-page="basic">
+          <span class="nav-icon"><i class="ph ph-plant"></i></span>
+          <span class="nav-text">Basic Git & GitHub</span>
+        </a>
+        <a href="#workflow" class="nav-link" data-page="workflow">
+          <span class="nav-icon"><i class="ph ph-rocket"></i></span>
+          <span class="nav-text">Project Workflow</span>
+        </a>
+        <a href="#simulation" class="nav-link" data-page="simulation">
+          <span class="nav-icon"><i class="ph ph-target"></i></span>
+          <span class="nav-text">3rd Year Project</span>
+        </a>
+        <a href="#practice" class="nav-link" data-page="practice">
+          <span class="nav-icon"><i class="ph ph-wrench"></i></span>
+          <span class="nav-text">Practice</span>
+        </a>
+        <a href="#quiz" class="nav-link" data-page="quiz">
+          <span class="nav-icon"><i class="ph ph-question"></i></span>
+          <span class="nav-text">Quiz</span>
+        </a>
+        <a href="#achievements" class="nav-link" data-page="achievements">
+          <span class="nav-icon"><i class="ph ph-trophy"></i></span>
+          <span class="nav-text">Achievements</span>
+        </a>
+        <a href="#profile" class="nav-link" data-page="profile">
+          <span class="nav-icon"><i class="ph ph-user"></i></span>
+          <span class="nav-text">Profile</span>
+        </a>
+        <a href="#settings" class="nav-link" data-page="settings">
+          <span class="nav-icon"><i class="ph ph-gear"></i></span>
+          <span class="nav-text">Settings</span>
+        </a>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="btn btn-outline btn-sm" id="accountBtn">
+          <span><i class="ph ph-user"></i></span> Account
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Top Bar -->
+      <header class="top-bar">
+        <div class="breadcrumb" id="breadcrumb">Home</div>
+        <div class="top-actions">
+          <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+            <span class="theme-icon"><i class="ph ph-moon"></i></span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Pages -->
+      <div class="page-container">
+        <!-- Home Page -->
+        <section class="page active" id="home">
+          <div class="hero">
+            <div class="hero-content">
+              <h1>Master Git & GitHub</h1>
+              <p class="hero-subtitle">An interactive learning portal built for university students. Learn by doing, track your progress, and become confident with version control.</p>
+              <div class="hero-actions">
+                <a href="#basic" class="btn btn-primary btn-lg">Start Learning</a>
+                <a href="#simulation" class="btn btn-outline btn-lg">Try Project Simulation</a>
+              </div>
+            </div>
+            <div class="hero-visual">
+              <div class="git-tree-demo" id="heroGitTree">
+                <div class="commit-node" data-delay="0">●</div>
+                <div class="commit-line"></div>
+                <div class="commit-node" data-delay="1">●</div>
+                <div class="commit-line"></div>
+                <div class="commit-node branch" data-delay="2">●</div>
+                <div class="commit-line branch-line"></div>
+                <div class="commit-node" data-delay="3">●</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-value" id="lessonsCompleted">0</div>
+              <div class="stat-label">Lessons Completed</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value" id="quizAverage">0%</div>
+              <div class="stat-label">Quiz Average</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value" id="badgesEarned">0</div>
+              <div class="stat-label">Badges Earned</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value" id="progressPercent">0%</div>
+              <div class="stat-label">Overall Progress</div>
+            </div>
+          </div>
+
+          <div class="section-cards">
+            <div class="section-card" data-section="basic">
+              <div class="section-icon"><i class="ph ph-plant"></i></div>
+              <h3>Basic Git & GitHub</h3>
+              <p>Perfect for 1st year students. Learn init, add, commit, push, pull, and more.</p>
+              <a href="#basic" class="btn btn-primary">Start Basic</a>
+            </div>
+            <div class="section-card" data-section="workflow">
+              <div class="section-icon"><i class="ph ph-rocket"></i></div>
+              <h3>Project Workflow</h3>
+              <p>Must-know skills for 2nd year: branches, merge, conflicts, pull requests.</p>
+              <a href="#workflow" class="btn btn-primary">Start Workflow</a>
+            </div>
+            <div class="section-card" data-section="simulation">
+              <div class="section-icon"><i class="ph ph-target"></i></div>
+              <h3>3rd Year Project</h3>
+              <p>End-to-end Library Management System simulation. Complete the full workflow.</p>
+              <a href="#simulation" class="btn btn-primary">Start Project</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- Basic Git & GitHub -->
+        <section class="page" id="basic">
+          <div class="page-header">
+            <h2><i class="ph ph-plant"></i> Basic Git & GitHub</h2>
+            <p>Start from zero. These lessons cover everything a 1st year student needs.</p>
+          </div>
+          <div class="lessons-container" id="basicLessons"></div>
+        </section>
+
+        <!-- Project Workflow -->
+        <section class="page" id="workflow">
+          <div class="page-header">
+            <h2><i class="ph ph-rocket"></i> University Project Workflow</h2>
+            <p>Must-know collaboration skills for 2nd year group projects.</p>
+          </div>
+          <div class="lessons-container" id="workflowLessons"></div>
+        </section>
+
+        <!-- 3rd Year Project Simulation -->
+        <section class="page" id="simulation">
+          <div class="page-header">
+            <h2><i class="ph ph-target"></i> 3rd Year Project Simulation</h2>
+            <p>Complete an end-to-end Library Management System workflow.</p>
+          </div>
+          <div class="simulation-container" id="simulationContainer"></div>
+        </section>
+
+        <!-- Practice -->
+        <section class="page" id="practice">
+          <div class="page-header">
+            <h2><i class="ph ph-wrench"></i> Practice Playground</h2>
+            <p>Edit code examples. Your changes are saved in your browser.</p>
+          </div>
+          <div class="practice-container" id="practiceContainer"></div>
+        </section>
+
+        <!-- Quiz -->
+        <section class="page" id="quiz">
+          <div class="page-header">
+            <h2><i class="ph ph-question"></i> Quiz Challenge</h2>
+            <p>Test your Git and GitHub knowledge.</p>
+          </div>
+          <div class="quiz-container" id="quizContainer"></div>
+        </section>
+
+        <!-- Achievements -->
+        <section class="page" id="achievements">
+          <div class="page-header">
+            <h2><i class="ph ph-trophy"></i> Achievements</h2>
+            <p>Track your badges and milestones.</p>
+          </div>
+          <div class="achievements-grid" id="achievementsGrid"></div>
+        </section>
+
+        <!-- Profile -->
+        <section class="page" id="profile">
+          <div class="page-header">
+            <h2><i class="ph ph-user"></i> Profile</h2>
+            <p>View your progress and manage your data.</p>
+          </div>
+          <div class="profile-container" id="profileContainer"></div>
+        </section>
+
+        <!-- Settings -->
+        <section class="page" id="settings">
+          <div class="page-header">
+            <h2><i class="ph ph-gear"></i> Settings</h2>
+            <p>Customize your learning experience.</p>
+          </div>
+          <div class="settings-container" id="settingsContainer"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Account Modal -->
+  <div class="modal" id="accountModal">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Account</h3>
+        <button class="modal-close" id="closeAccountModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label for="studentNameInput">Your Name</label>
+          <input type="text" id="studentNameInput" placeholder="Enter your name">
+        </div>
+        <div class="danger-zone">
+          <h4>Danger Zone</h4>
+          <p>This will permanently delete all your progress, quizzes, settings, and saved code.</p>
+          <button class="btn btn-danger" id="deleteEverythingBtn">Delete Everything</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lesson Modal -->
+  <div class="modal" id="lessonModal">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content modal-lg">
+      <div class="modal-header">
+        <h3 id="lessonModalTitle">Lesson</h3>
+        <button class="modal-close" id="closeLessonModal">&times;</button>
+      </div>
+      <div class="modal-body" id="lessonModalBody"></div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" id="prevLessonBtn">Previous</button>
+        <button class="btn btn-primary" id="markCompleteBtn">Mark as Complete</button>
+        <button class="btn btn-outline" id="nextLessonBtn">Next</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/progress.js"></script>
+  <script src="js/quiz.js"></script>
+  <script src="js/simulation.js"></script>
+  <script src="js/practice.js"></script>
+  <script src="js/achievements.js"></script>
+  <script src="js/profile.js"></script>
+  <script src="js/settings.js"></script>
+  <script src="js/router.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
