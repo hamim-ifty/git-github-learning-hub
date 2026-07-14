@@ -16,10 +16,45 @@ Open collaboration mirrors the very spirit of Git and GitHub: many small contrib
 
 Anyone affiliated with a university — students, teaching assistants, lecturers, or clubs — can fork this repository, make changes, and open a pull request. Whether you are from X University or any other institution, your improvements are welcome. The project is intentionally simple (HTML, CSS, and vanilla JavaScript) so that first-year students can read, understand, and contribute to the code they use to learn.
 
-## Project Maintainers
+## Project Team
 
-- **Course Instructor / Advisor:** `[Teacher Name]` — oversees educational direction and curriculum alignment.
-- **Active Maintainer:** `[Maintainer Name]` — reviews pull requests, triages issues, and coordinates releases.
+> The names below are placeholders. Replace them with the actual teachers and maintainers before publishing.
+
+### Founding Teachers (Project Creation)
+
+These educators shaped the original vision and learning content:
+
+- **Dr. Tanvir Hossain** — Founder & Curriculum Lead, Department of CSE
+- **Prof. Farhana Rahman** — Co-Founder & Pedagogy Advisor
+- **Dr. Imran Kabir** — Initial Content Architect
+- **Prof. Nusrat Jahan** — Interactive Learning Designer
+- **Dr. Rafiqul Islam** — Assessment & Quiz Framework Lead
+- **Prof. Shahana Akter** — Outreach & Student Engagement
+
+### Past Maintainers
+
+Former students and contributors who kept the project running:
+
+- **Hasibul Hasan** — Maintainer (2022–2023)
+- **Tasnim Ahmed** — Maintainer (2023–2024)
+- **Mahmudul Hasan** — Maintainer (2022–2024)
+- **Sumaiya Islam** — Maintainer (2023–2024)
+- **Nayeem Hossain** — Maintainer (2024–2025)
+
+### Current Supervisors
+
+Active faculty advisors overseeing the project today:
+
+- **Dr. Kamrul Hasan** — Project Supervisor & Curriculum Review
+- **Prof. Sabrina Sultana** — Co-Supervisor & Quality Assurance
+- **Dr. Arifuzzaman** — Technical Supervisor
+
+### Current Active Maintainers
+
+Current students or developers managing day-to-day development:
+
+- **Hamim Ifty** — Lead Maintainer
+- **[Co-Maintainer Name]** — Maintainer
 
 If you would like to become a maintainer, start by contributing documentation, bug fixes, or lesson improvements and reach out through an issue.
 
